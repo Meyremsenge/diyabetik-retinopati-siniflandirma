@@ -33,8 +33,12 @@ if not exist "%CHECKPOINT%" (
 )
 
 set "VISIONDX_CHECKPOINT=%CHECKPOINT%"
-echo VisionDx demosu aciliyor... Tarayici acilmazsa http://localhost:8501 adresine gidin.
-".venv\Scripts\python.exe" -m streamlit run app\streamlit_app.py
+echo VisionDx demosu aciliyor, tarayici birkac saniye icinde kendiliginden acilacak.
+echo Acilmazsa http://localhost:8501 adresine gidin. Kapatmak icin bu pencereyi kapatin.
+echo ^(Asagidaki satirlar Streamlit'in kendi ingilizce ciktisidir.^)
+REM Headless: Streamlit'in e-posta sorusunu atlar; tarayiciyi asagida biz aciyoruz.
+start "" /min cmd /c "timeout /t 5 >nul & start http://localhost:8501"
+".venv\Scripts\python.exe" -m streamlit run app\streamlit_app.py --server.headless true
 if errorlevel 1 (
     echo [HATA] Demo baslatilamadi. Yukaridaki hata mesajini kontrol edin.
     pause
