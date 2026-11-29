@@ -24,6 +24,7 @@ gptilekonusma.md
 data/*
 !data/README.md
 outputs/
+ornek_gorseller/
 *.pt
 *.pth
 *.ckpt
