@@ -29,7 +29,7 @@
 | K3 | H3 | EfficientNet-B3 karşılaştırması + 2 ek deney, IDRiD hazır | ✅ |
 | K4 | H4 | Final model seçildi ve donduruldu, test + dış test **bir kez** yapıldı | ✅ |
 | K5 | H5 | Streamlit + Grad-CAM demo çalışıyor, rapor taslağı tam → **proje teknik olarak bitti** | ✅ |
-| K6 | H6 | Tampon / "Could" işleri / rapor cilası | ⬜ |
+| K6 | H6 | Tampon / "Could" işleri / rapor cilası | ✅ |
 | K7 | H7 | Final rapor, sunum, demo provası, `v1.0` etiketi | ⬜ |
 
 ---
@@ -129,7 +129,7 @@ E2/E3/E4'ü yürütecek kişi Büşra'dır; Rümeysa'nın Kaggle koşusu yardım
 - [x] 6.1 `[E]` Gecikmiş Must maddeleri (eksik yok: H1–H5 Must maddeleri tamam, 5.6'daki K5 kontrolüyle doğrulandı, 25 Kasım 2026) → [kart](planlar/H6.md#m6-1)
 - [x] 6.2 ✖ `[R]` *(Could)* Messidor-2 dış testi (YAPILMADI, Rümeysa 25 Kasım 2026, D-22: lisans başvurusu yapılmadı, sonuç rapor teslimine yetişmezdi; `predict.py` messidor split'i hazır, raporda gelecek çalışma §12) → [kart](planlar/H6.md#m6-2)
 - [x] 6.3 ✖ `[M]` *(Could)* Regresyon çıkışı + eşik optimizasyonu (YAPILMAYACAK, Meyrem 25 Kasım 2026, D-20: isteğe bağlı iş; teslime az kaldı, kod ve sözleşme değişikliği ile yeni eğitim gerektiriyor; raporda gelecek çalışma) → [kart](planlar/H6.md#m6-3)
-- [ ] 6.4 `[R]` *(Could)* CLAHE deneyi (ekip onayı alındı, D-21, 25 Kasım 2026; kod ve CLAHE önbelleği hazır: Kaggle dataset `visiondx-aptos-512-clahe`, 3662 görüntü; E7 eğitimi Büşra'da bekliyor) → [kart](planlar/H6.md#m6-4)
+- [x] 6.4 `[R]` *(Could)* CLAHE deneyi (ekip onayı alındı, D-21, 25 Kasım 2026; kod ve CLAHE önbelleği hazır: Kaggle dataset `visiondx-aptos-512-clahe`, 3662 görüntü; E7 tamamlandı: val QWK 0,896, E4'ün 0,913'ünün altında, final model değişmedi, DENEY_KAYDI; testler yeşil, `splits/` değişmedi) → [kart](planlar/H6.md#m6-4)
 - [x] 6.5 `[E]` Rapor dil/biçim cilası (3 çapraz okuma tamam, PR #58 yorumları: Meyrem §4–§5 ve kendi payı, Büşra §4–§5, Rümeysa §5.2 ve §6; kaynakça doğrulandı; 6.2 ve 6.4 onaylı ama yapılmadı, durumu raporda açık, 25 Kasım 2026) → [kart](planlar/H6.md#m6-5)
 
 ---
