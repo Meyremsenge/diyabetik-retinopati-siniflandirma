@@ -45,11 +45,23 @@ python -c "import torch; print(torch.backends.mps.is_available())"
 ```
 `python3.12: command not found` görürsen önce `brew install python@3.12`. Mac'te `--index-url ... cu126` satırı **kullanılmaz** (yalnız NVIDIA). Demo Mac'te `mps` yerine CPU'da çalışır (Grad-CAM için); bu beklenen durumdur.
 
-**Kontrol:** `python -c "import torch, torchvision, sklearn, imagehash, streamlit; print(torch.__version__)"` → `2.14.1...`. Testler yazıldıktan sonra: `python -m pytest -q`
+**Kontrol:** `python -c "import torch, torchvision, sklearn, imagehash, streamlit; print(torch.__version__)"` → `2.14.1...`. Testler: `python -m pytest -q`
 
 ## Veri
 
 Veri ve model ağırlıkları bu repoda **yoktur** (lisans ve boyut). Nasıl edinileceği: [data/README.md](data/README.md).
+
+## Eğitim, tahmin ve değerlendirme
+
+Komutlar proje kökünden çalışır. Final model E4'tür (`configs/e4_ben_graham.yaml`); diğer ayarlar `configs/` altındadır.
+
+| İş | Komut |
+|---|---|
+| Veri raporu | `python -m src.inspect_dataset --data-root <yol>` |
+| Eğitim | `python -m src.train --config configs/e4_ben_graham.yaml --data-root <yol>` (hızlı deneme: `--limit 64 --epochs 1`) |
+| Tahmin (val) | `python -m src.predict --run outputs/runs/<run_id> --split val` |
+| Tahmin (test, IDRiD) | `python -m src.predict --run outputs/runs/<run_id> --split test --final` (dondurulmuş model, **bir kez**) |
+| Değerlendirme | `python -m src.evaluate --predictions outputs/runs/<run_id>/val_predictions.csv` |
 
 ## Model ağırlıkları ve demo
 
