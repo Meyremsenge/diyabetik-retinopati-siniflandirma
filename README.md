@@ -62,6 +62,20 @@ Final model: E4 (efficientnet_b3) · run `20261103-1104_efficientnet_b3_ben_grah
 
 Demo internet bağlantısı olmadan çalışır; yüklenen görüntü diske yazılmaz. GPU yoksa CPU'da çalışır (ölçüm: görüntü başına ortalama 0,58 sn, RAPOR_TASLAGI §10).
 
+**Tek tıkla başlatma (Windows):** kurulum ve model yerleştirme bir kez yapıldıktan sonra `demo_baslat.bat` dosyasına çift tıklamak yeterlidir; `.venv` ve checkpoint'i kontrol eder, eksik varsa ne yapılacağını yazar, sonra demoyu açar.
+
+### Demo senaryosu (sunum, yaklaşık 3 dk)
+
+Örnek görüntüler `outputs/demo_samples/` altındadır (git'e girmez). Üçü de APTOS **doğrulama** kümesindendir; demodaki tahmin dereceleri `val_predictions.csv` ile aynıdır (olasılıklar yükleme JPEG olduğu için birkaç puan farklı çıkabilir).
+
+| Sıra | Dosya | Gerçek → tahmin | Ne gösterilir |
+|---|---|---|---|
+| 1 | `1b8701231c8f.jpg` | 0 → 0 | Sağlam retina; doğru tahmin |
+| 2 | `79d44db3da2d.jpg` | 4 → 4 (olasılık ≈ %100) | Proliferatif DR; doğru ve emin tahmin |
+| 3 | `d1a24527a15d.jpg` | 4 → 1 (olasılık ≈ %82) | **Yanlış** tahmin: modelin sınırı (RAPOR §9) |
+
+Akış: (1) Uygulama önceden açık, model önbellekte. (2) "Akademik prototiptir; tıbbi teşhis yerine geçmez" uyarısını göster. (3) Sırayla 3 görüntüyü yükle; Grad-CAM'in lezyon değil modelin dikkat ettiği bölgeyi gösterdiğini söyle. (4) Geçersiz bir dosya (ör. `.txt`) yükle, hata mesajını göster. (5) Sağ alttaki `Süre: x sn` değerini göster. Yanlış örnek bilerek seçilmiştir; sınırlılığı açıkça göstermek akademik dürüstlüğün parçasıdır.
+
 ## Belgeler
 
 | Belge | İçerik |

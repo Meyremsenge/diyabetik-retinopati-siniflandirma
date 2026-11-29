@@ -153,4 +153,6 @@ E2/E3/E4'ü yürütecek kişi Büşra'dır; Rümeysa'nın Kaggle koşusu yardım
 
 - **Demo görünüm düzeltmeleri (Meyrem, 25 Kasım 2026, 5.2 kapsamında):** kart zemini ve taşan yazılar, Türkçe büyük harf hatası, Türkçe yükleme metinleri, ondalık virgülü, hata mesajı sonuç kartında. Model ve tahmin değişmedi.
 
+- **Tek tıkla demo başlatıcı (Meyrem, 29 Kasım 2026, açık istekle, 7.2 kapsamında):** kökte `demo_baslat.bat`: `.venv` ve checkpoint'i kontrol eder, `VISIONDX_CHECKPOINT` ayarlayıp `streamlit run app\streamlit_app.py` çalıştırır (Windows). Yeni kütüphane ve uygulama kodu değişikliği yok. Sunum öncesi kolaylık içindir.
+
 - **Demo tanıtım bölümleri (Meyrem, 25 Kasım 2026, açık istekle):** temsili retina çizimli kapak, final model test sonuçları, derece rehberi, çalışma adımları (`app/landing.py`); Streamlit araç çubuğu gizlendi; yükleme ve sonuç kartları eşit boyda; sonuç kartlarına ölçek çubuğu, rehberde tahmin edilen derecenin vurgusu. Yeni kütüphane yok, model ve tahmin değişmedi.
