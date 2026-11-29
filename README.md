@@ -74,7 +74,9 @@ Final model: E4 (efficientnet_b3) · run `20261103-1104_efficientnet_b3_ben_grah
 
 Demo internet bağlantısı olmadan çalışır; yüklenen görüntü diske yazılmaz. GPU yoksa CPU'da çalışır (ölçüm: görüntü başına ortalama 0,58 sn, RAPOR_TASLAGI §10).
 
-**Tek tıkla başlatma (Windows):** kurulum ve model yerleştirme bir kez yapıldıktan sonra `demo_baslat.bat` dosyasına çift tıklamak yeterlidir; `.venv` ve checkpoint'i kontrol eder, eksik varsa ne yapılacağını yazar, sonra demoyu açar.
+**Tek tıkla başlatma (Windows):** kurulum ve model yerleştirme bir kez yapıldıktan sonra `demo_baslat.bat` dosyasına çift tıklamak yeterlidir. `.venv` yoksa ilk açılışta kendisi kurar (internet gerekir), checkpoint yoksa ne yapılacağını yazar, sonra demoyu açar.
+
+**Deneme görselleri:** `ornek_gorseller/` klasöründe her derece (0–4) için bir APTOS val görüntüsü vardır (git'e girmez). Hoca isterse bu dosyalardan biri demoya yüklenip denenebilir.
 
 ### Demo senaryosu (sunum, yaklaşık 3 dk)
 
