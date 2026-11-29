@@ -136,10 +136,10 @@ E2/E3/E4'ü yürütecek kişi Büşra'dır; Rümeysa'nın Kaggle koşusu yardım
 
 ## H7 (30 Kasım – 6 Aralık) — Sunum ve teslim
 
-- [ ] 7.1 `[E]` Sunum slaytları → [kart](planlar/H7.md#m7-1)
-- [ ] 7.2 `[E]` Demo senaryosu + 2 prova → [kart](planlar/H7.md#m7-2)
-- [ ] 7.3 `[E]` Final rapor teslimi → [kart](planlar/H7.md#m7-3)
-- [ ] 7.4 `[M]` Repo son kontrol + `v1.0` etiketi → [kart](planlar/H7.md#m7-4)
+- [ ] 7.1 `[E]` (üstlenen: Meyrem) Sunum slaytları (29 Kasım 2026: 14 slaytlık taslak ve tanıtım PDF'i hazır, Drive'da değil; PowerPoint'te görsel kontrol, sayı karşılaştırması ve ekip soru-cevap notları bekliyor) → [kart](planlar/H7.md#m7-1)
+- [ ] 7.2 `[E]` (üstlenen: Meyrem) Demo senaryosu + 2 prova (29 Kasım 2026: 3 val örneği seçildi, README senaryosu ve `demo_baslat.bat` `main`'de; internetsiz Prova 1 ve 2 ile yedek ekran kaydı bekliyor) → [kart](planlar/H7.md#m7-2)
+- [ ] 7.3 `[E]` (üstlenen: Meyrem) Final rapor teslimi (bekliyor: dersin biçim ve sayfa yönergesi) → [kart](planlar/H7.md#m7-3)
+- [ ] 7.4 `[M]` Repo son kontrol + `v1.0` etiketi (29 Kasım 2026: testler 126 geçti, gizlilik taraması temiz, öğrenci numaralı rapor PDF'i izlemeden çıkarıldı, README komutları tamam; 7.3 sonrası son test ve etiket bekliyor) → [kart](planlar/H7.md#m7-4)
 
 ---
 
