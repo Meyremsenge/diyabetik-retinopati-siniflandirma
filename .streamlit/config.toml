@@ -1,16 +1,31 @@
 # VisionDx demo ayarları (PLAN 5.2). Streamlit bu dosyayı proje kökünden çalıştırınca okur.
 
+# Çift tema: renkler sunumdaki görsel dille aynı (outputs/sunum/video/build_teknik.py → THEMES).
+# Tema sağ üstteki ⋮ menüsünden seçilir (Light / Dark / System); tarayıcı seçimi hatırlar.
+# Hiç seçilmemişse Streamlit bilgisayarın açık/koyu ayarını izler (bunu değiştiren bir ayar yok).
+# app/style.css renkleri light-dark() ile seçer; burada bir renk değişirse orada da değişmeli.
 [theme]
-base = "light"
-primaryColor = "#0E5E57"
-backgroundColor = "#F4F3EF"
-secondaryBackgroundColor = "#FFFFFF"
-textColor = "#14211F"
 font = "sans serif"
+baseRadius = "0.75rem"
+
+[theme.light]
+primaryColor = "#5A7F0C"
+backgroundColor = "#F3F5EF"
+secondaryBackgroundColor = "#E6ECE4"
+textColor = "#12322B"
+borderColor = "#D2DCD3"
+
+[theme.dark]
+primaryColor = "#C8F135"
+backgroundColor = "#102B25"
+secondaryBackgroundColor = "#1F4A41"
+textColor = "#F2F0EA"
+borderColor = "#2B5A4F"
 
 [client]
-# "Deploy" gibi geliştirici seçeneklerini gizler (araç çubuğu app/style.css ile de gizlenir)
-toolbarMode = "minimal"
+# "viewer": yeniden çalıştır, önbellek temizle ve "Deploy" gibi geliştirici seçeneklerini gizler,
+# ⋮ menüsünü (tema seçimi) bırakır. "minimal" menüyü tamamen kaldırıyordu.
+toolbarMode = "viewer"
 
 [browser]
 # Kullanım istatistiği dış servise gönderilmez

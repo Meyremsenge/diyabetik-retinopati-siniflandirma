@@ -51,8 +51,8 @@ RETINA_SVG = (
     '</radialGradient><radialGradient id="macula"><stop offset="0" stop-color="#4A130F" stop-opacity="0.75"/>'
     '<stop offset="1" stop-color="#4A130F" stop-opacity="0"/></radialGradient>'
     '<clipPath id="inside"><circle cx="200" cy="200" r="160"/></clipPath></defs>'
-    '<circle cx="200" cy="200" r="192" fill="none" stroke="#9FD3C7" stroke-opacity="0.25" stroke-width="1.5"/>'
-    '<circle cx="200" cy="200" r="176" fill="none" stroke="#9FD3C7" stroke-opacity="0.55" '
+    '<circle cx="200" cy="200" r="192" fill="none" stroke="#C8F135" stroke-opacity="0.3" stroke-width="1.5"/>'
+    '<circle cx="200" cy="200" r="176" fill="none" stroke="#C8F135" stroke-opacity="0.7" '
     'stroke-width="2" stroke-dasharray="3 11"/>'
     '<circle cx="200" cy="200" r="160" fill="url(#eye)"/>'
     '<g clip-path="url(#inside)">'
@@ -74,7 +74,7 @@ RETINA_SVG = (
     '<circle cx="256" cy="172" r="2"/><circle cx="214" cy="250" r="2.8"/></g>'
     '<g fill="#5A0F0D"><circle cx="196" cy="150" r="3"/><circle cx="284" cy="220" r="4"/>'
     '<circle cx="160" cy="246" r="2.4"/></g></g>'
-    '<g fill="none" stroke="#CFF3EA" stroke-width="2.5">'
+    '<g fill="none" stroke="#C8F135" stroke-width="2.5">'
     '<rect x="238" y="140" width="56" height="52" rx="8"/></g>'
     "</svg>"
 )
@@ -83,18 +83,20 @@ RETINA_SVG = (
 def hero_html(logo_svg: str) -> str:
     """Üst kapak: marka, başlık, kısa açıklama ve temsili retina çizimi."""
     image = base64.b64encode(RETINA_SVG.encode("utf-8")).decode("ascii")
-    chips = ("EfficientNet-B3", "Grad-CAM açıklaması", "İnternetsiz çalışır")
+    # Büyük harf burada yazılır: sayfa dili "en" olduğu için CSS büyütmesi Türkçe i/İ harfini bozar
+    chips = ("EFFICIENTNET-B3", "GRAD-CAM AÇIKLAMASI", "İNTERNETSİZ ÇALIŞIR")
     chip_html = "".join(f'<span class="vd-chip">{chip}</span>' for chip in chips)
     return (
         '<div class="vd-hero"><div class="vd-hero-text">'
-        f'<div class="vd-brand">{logo_svg}<span class="vd-wordmark">VisionDx</span></div>'
+        f'<div class="vd-brand">{logo_svg}<span class="vd-wordmark">Vision<span class="vd-dx">Dx</span></span></div>'
+        '<div class="vd-label vd-hero-label">58. PROJE · DÖNEM PROJESİ 2026</div>'
         '<div class="vd-hero-title">Göz dibi fotoğrafından diyabetik retinopati derecelendirme</div>'
         '<div class="vd-hero-sub">Fotoğrafı yükleyin; model 0–4 arasındaki dereceyi tahmin etsin ve '
         "karar verirken nereye baktığını göstersin.</div>"
         f'<div class="vd-chips">{chip_html}</div></div>'
         '<div class="vd-hero-art">'
         f'<img src="data:image/svg+xml;base64,{image}" alt="Temsili retina çizimi">'
-        "<span>Temsili çizim</span></div></div>"
+        "<span>TEMSİLİ ÇİZİM</span></div></div>"
     )
 
 
@@ -126,8 +128,12 @@ def intro_html() -> str:
     )
 
 
-def section_title(title: str, subtitle: str) -> str:
-    return f'<div class="vd-section"><div class="vd-section-title">{title}</div><div>{subtitle}</div></div>'
+def section_title(label: str, title: str, subtitle: str) -> str:
+    """Bölüm başlığı; label büyük harfle yazılmış kısa mono etikettir (ör. "01 · SONUÇLAR")."""
+    return (
+        f'<div class="vd-section"><div class="vd-label">{label}</div>'
+        f'<div class="vd-section-title">{title}</div><div>{subtitle}</div></div>'
+    )
 
 
 def icon_svg(paths: str) -> str:
@@ -152,7 +158,7 @@ def results_html() -> str:
             f'<div class="vd-stat-note">{explanation}</div></div>'
         )
     return (
-        section_title("Modelin sınanmış başarısı", "Model, eğitimde görmediği görüntülerde bir kez ölçüldü. 1,0 en iyi değerdir.")
+        section_title("01 · TEST SONUÇLARI", "Modelin sınanmış başarısı", "Model, eğitimde görmediği görüntülerde bir kez ölçüldü. 1,0 en iyi değerdir.")
         + f'<div class="vd-grid vd-grid-4">{"".join(tiles)}</div>'
     )
 
@@ -162,14 +168,14 @@ def grade_guide_html(colors: dict[int, str], active: int | None = None) -> str:
     cards = []
     for grade, (name, description) in enumerate(GRADE_GUIDE):
         is_active = grade == active
-        tag = '<span class="vd-tile-tag">Bu görüntü</span>' if is_active else ""
+        tag = '<span class="vd-tile-tag">BU GÖRÜNTÜ</span>' if is_active else ""
         cards.append(
             f'<div class="vd-tile vd-grade-tile{" is-active" if is_active else ""}" style="--grade:{colors[grade]}">'
             f'<div class="vd-tile-head"><span class="vd-badge">{grade}</span>{tag}</div>'
             f"<b>{name}</b><p>{description}</p></div>"
         )
     return (
-        section_title("Derece rehberi", "Uluslararası Klinik DR Şiddet Ölçeği'nin kısa özeti.")
+        section_title("02 · DERECELER", "Derece rehberi", "Uluslararası Klinik DR Şiddet Ölçeği'nin kısa özeti.")
         + f'<div class="vd-grid vd-grid-5">{"".join(cards)}</div>'
     )
 
@@ -178,10 +184,10 @@ def steps_html() -> str:
     """Çalışma adımları; kartlar arasında akış oku vardır."""
     cards = "".join(
         f'<div class="vd-tile vd-flow-tile"><div class="vd-tile-head"><span class="vd-icon">{icon_svg(icon)}</span>'
-        f'<span class="vd-flow-step">Adım {number}</span></div><b>{title}</b><p>{description}</p></div>'
+        f'<span class="vd-flow-step">ADIM {number:02d}</span></div><b>{title}</b><p>{description}</p></div>'
         for number, ((title, description), icon) in enumerate(zip(STEPS, STEP_ICONS), start=1)
     )
     return (
-        section_title("Nasıl çalışır?", "Yüklenen görüntü üç aşamadan geçer.")
+        section_title("03 · YÖNTEM", "Nasıl çalışır?", "Yüklenen görüntü üç aşamadan geçer.")
         + f'<div class="vd-grid vd-grid-3 vd-flow">{cards}</div>'
     )
