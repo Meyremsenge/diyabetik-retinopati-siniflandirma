@@ -20,7 +20,7 @@ from PIL import Image, UnidentifiedImageError
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from app.landing import grade_guide_html, hero_html, results_html, steps_html
+from app.landing import grade_guide_html, hero_html, intro_html, results_html, steps_html
 from src.gradcam import explain_image
 from src.models import build_model
 from src.preprocessing import ben_graham, prepare_image
@@ -143,6 +143,10 @@ def main() -> None:
     if STYLE_FILE.exists():
         html(f"<style>{STYLE_FILE.read_text(encoding='utf-8')}</style>")
 
+    # Açılış animasyonu oturum başına bir kez; sayfa yenilenince (yeni oturum) yeniden oynar
+    if not st.session_state.get("intro_shown"):
+        html(intro_html())
+        st.session_state["intro_shown"] = True
     html(hero_html(LOGO_SVG))
     st.warning(DISCLAIMER, icon=":material/info:")
 

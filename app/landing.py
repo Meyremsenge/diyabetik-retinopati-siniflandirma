@@ -98,6 +98,34 @@ def hero_html(logo_svg: str) -> str:
     )
 
 
+def intro_html() -> str:
+    """Açılış ekranı: ~4,5 sn süren, yalnız CSS ile oynayan tanıtım animasyonu (app/style.css → .vd-intro).
+
+    Süs amaçlıdır; model yükleme durumunu ölçmez. Bitince kendiliğinden saydamlaşır ve tıklamaları engellemez.
+    """
+    image = base64.b64encode(RETINA_SVG.encode("utf-8")).decode("ascii")
+    letters = "".join(
+        f'<span class="{"is-dx" if index >= 6 else ""}" style="--i:{index}">{letter}</span>'
+        for index, letter in enumerate("VisionDx")
+    )
+    checks = "".join(
+        f'<div style="--i:{index}"><span class="vd-intro-check">✓</span>{label}</div>'
+        for index, label in enumerate(("Görüntü hazırlama", "EfficientNet-B3", "Grad-CAM açıklaması"))
+    )
+    return (
+        '<div class="vd-intro" aria-hidden="true"><div class="vd-intro-glow"></div>'
+        '<div class="vd-intro-eye"><div class="vd-intro-pulse"></div><div class="vd-intro-pulse is-late"></div>'
+        '<div class="vd-intro-orbit"></div>'
+        f'<div class="vd-intro-lens"><img src="data:image/svg+xml;base64,{image}" alt="">'
+        '<div class="vd-intro-scan"></div></div></div>'
+        f'<div class="vd-intro-word">{letters}</div>'
+        '<div class="vd-intro-tagline">Göz dibi fotoğrafından diyabetik retinopati derecelendirme</div>'
+        f'<div class="vd-intro-checks">{checks}</div>'
+        '<div class="vd-intro-bar"><div></div></div>'
+        '<div class="vd-intro-note">Akademik prototiptir; tıbbi teşhis yerine geçmez.</div></div>'
+    )
+
+
 def section_title(title: str, subtitle: str) -> str:
     return f'<div class="vd-section"><div class="vd-section-title">{title}</div><div>{subtitle}</div></div>'
 
