@@ -1,27 +1,56 @@
-/* VisionDx demo görünümü (PLAN 5.2). Yalnız biçim; davranış app/streamlit_app.py'dedir.
-   Dış yazı tipi yüklenmez: demo internetsiz çalışmalı. */
+/* VisionDx demo görünümü (PLAN 5.2, 7.2). Yalnız biçim; davranış app/streamlit_app.py'dedir.
+   Dış yazı tipi yüklenmez: demo internetsiz çalışmalı.
+
+   Çift tema: renkler sunumdaki görsel dille aynıdır (outputs/sunum/video/build_teknik.py → THEMES).
+   Streamlit etkin temaya göre uygulama kabına "color-scheme: light|dark" yazar (.streamlit/config.toml
+   → [theme.light] / [theme.dark]). light-dark(açık, koyu) bu değeri okur; Python tarafında tema bilgisi gerekmez. */
 
 :root {
-  --vd-bg: #F4F3EF;
-  --vd-surface: #FFFFFF;
-  --vd-ink: #14211F;
-  --vd-muted: #5E6B68;
-  --vd-faint: #8A9592;
-  --vd-line: #E4E1D9;
-  --vd-accent: #0E5E57;
-  --vd-accent-soft: #E4EFEC;
+  --vd-bg: light-dark(#F3F5EF, #102B25);
+  --vd-surface: light-dark(#FFFFFF, #183D35);
+  --vd-surface-2: light-dark(#E6ECE4, #1F4A41);
+  --vd-line: light-dark(#D2DCD3, #2B5A4F);
+  --vd-ink: light-dark(#12322B, #F2F0EA);
+  --vd-muted: light-dark(#4E655E, #B4C8C1);
+  --vd-faint: light-dark(#8BA098, #6E9187);
+  /* Vurgu: koyu temada lime, açık temada zeytin (lime açık zeminde okunmaz) */
+  --vd-accent: light-dark(#5A7F0C, #C8F135);
+  --vd-on-accent: light-dark(#FFFFFF, #0B0B0B);
+  --vd-accent-soft: light-dark(#E8EFD8, rgba(200, 241, 53, 0.12));
+  --vd-warn: light-dark(#C45A1C, #F0B48F);
+  --vd-warn-soft: light-dark(#FBEDE4, rgba(240, 180, 143, 0.1));
+  --vd-track: light-dark(#E6ECE4, #2B5A4F);
+  --vd-bar-idle: light-dark(#A9B8B0, #6E9187);
+  --vd-shadow: light-dark(rgba(18, 50, 43, 0.35), rgba(0, 0, 0, 0.45));
+  /* Kapak ve açılış ekranı iki temada da koyu yeşildir (sunumun kapak slaytı gibi) */
+  --vd-brand-bg: #102B25;
+  --vd-brand-card: #183D35;
+  --vd-brand-ink: #F2F0EA;
+  --vd-brand-muted: #B4C8C1;
+  --vd-lime: #C8F135;
+  --vd-head: "Arial Black", "Segoe UI Black", "Helvetica Neue", Arial, sans-serif;
+  --vd-mono: Consolas, "Cascadia Mono", "SF Mono", Menlo, monospace;
+}
+/* light-dark() desteklemeyen eski tarayıcıda açık tema kullanılır */
+@supports not (color: light-dark(#000, #fff)) {
+  :root {
+    --vd-bg: #F3F5EF; --vd-surface: #FFFFFF; --vd-surface-2: #E6ECE4; --vd-line: #D2DCD3;
+    --vd-ink: #12322B; --vd-muted: #4E655E; --vd-faint: #8BA098; --vd-accent: #5A7F0C;
+    --vd-on-accent: #FFFFFF; --vd-accent-soft: #E8EFD8; --vd-warn: #C45A1C; --vd-warn-soft: #FBEDE4;
+    --vd-track: #E6ECE4; --vd-bar-idle: #A9B8B0; --vd-shadow: rgba(18, 50, 43, 0.35);
+  }
 }
 
 html, body, [data-testid="stAppViewContainer"] {
-  font-family: "Inter", "Segoe UI Variable Text", "Segoe UI", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  font-family: "Segoe UI Variable Text", "Segoe UI", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
   color: var(--vd-ink);
 }
 
 [data-testid="stAppViewContainer"] { background: var(--vd-bg); }
 [data-testid="stHeader"] { background: transparent; }
-/* Streamlit'in geliştirici araç çubuğu (menü, yeniden çalıştır) demoda gizlenir */
-[data-testid="stDecoration"], [data-testid="stToolbar"], footer,
-[data-testid="stAppToolbar"], [data-testid="stMainMenu"], [data-testid="stStatusWidget"],
+/* Streamlit'in geliştirici öğeleri demoda gizlenir. Sağ üstteki ⋮ menüsü açık kalır:
+   tema (Light / Dark / System) oradan seçilir ve tarayıcı seçimi hatırlar. */
+[data-testid="stDecoration"], footer, [data-testid="stStatusWidget"],
 [data-testid="stAppDeployButton"], [data-testid="stToolbarActions"] { display: none !important; }
 
 [data-testid="stMainBlockContainer"] {
@@ -30,50 +59,94 @@ html, body, [data-testid="stAppViewContainer"] {
   padding-bottom: 3rem;
 }
 
-/* ---------- Kapak ---------- */
+/* Mono etiket: büyük harf metin landing.py'de yazılır (CSS büyütmesi Türkçe i/İ'yi bozar) */
+.vd-label {
+  font-family: var(--vd-mono);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  color: var(--vd-accent);
+}
+
+/* Vizör köşeleri: dört L biçimli çizgi, tek arka planla çizilir */
+.vd-hero::after, .vd-intro::after {
+  content: "";
+  position: absolute;
+  inset: 14px;
+  pointer-events: none;
+  --c: var(--vd-lime);
+  --l: 30px;
+  --w: 3px;
+  background:
+    linear-gradient(var(--c), var(--c)) top left / var(--l) var(--w),
+    linear-gradient(var(--c), var(--c)) top left / var(--w) var(--l),
+    linear-gradient(var(--c), var(--c)) top right / var(--l) var(--w),
+    linear-gradient(var(--c), var(--c)) top right / var(--w) var(--l),
+    linear-gradient(var(--c), var(--c)) bottom left / var(--l) var(--w),
+    linear-gradient(var(--c), var(--c)) bottom left / var(--w) var(--l),
+    linear-gradient(var(--c), var(--c)) bottom right / var(--l) var(--w),
+    linear-gradient(var(--c), var(--c)) bottom right / var(--w) var(--l);
+  background-repeat: no-repeat;
+}
+
+/* ---------- Kapak (iki temada da koyu yeşil) ---------- */
 .vd-hero {
+  position: relative;
   display: grid;
   grid-template-columns: 1.5fr 1fr;
   align-items: center;
   gap: 2rem;
-  padding: 1.5rem 2.2rem;
-  border-radius: 24px;
-  background: radial-gradient(circle at 82% 50%, #17756A 0%, #0B4B45 42%, #082B29 100%);
-  color: #FFFFFF;
-  box-shadow: 0 18px 40px -22px rgba(8, 43, 41, 0.7);
+  padding: 2rem 2.6rem;
+  border-radius: 22px;
+  background: radial-gradient(circle at 80% 50%, #1F4A41 0%, var(--vd-brand-bg) 55%);
+  border: 1px solid light-dark(transparent, #2B5A4F);
+  color: var(--vd-brand-ink);
+  box-shadow: 0 18px 40px -24px var(--vd-shadow);
 }
 .vd-brand { display: flex; align-items: center; gap: 0.75rem; }
 .vd-brand svg { flex: none; }
-.vd-brand svg > rect:first-of-type { fill: rgba(255, 255, 255, 0.12); }
-.vd-wordmark { font-size: 1.25rem; font-weight: 700; letter-spacing: -0.01em; }
+.vd-brand svg > rect:first-of-type { fill: rgba(200, 241, 53, 0.12); }
+.vd-brand svg > circle:nth-of-type(1) { stroke: var(--vd-lime); }
+.vd-brand svg > circle:nth-of-type(2) { fill: var(--vd-lime); }
+.vd-wordmark { font-family: var(--vd-head); font-size: 1.35rem; letter-spacing: -0.01em; }
+.vd-dx { color: var(--vd-lime); }
+.vd-hero-label { color: var(--vd-lime); margin-top: 1.1rem; }
 .vd-hero-title {
-  font-size: 1.9rem;
-  font-weight: 750;
+  font-family: var(--vd-head);
+  font-size: 1.95rem;
+  font-weight: 900;
   line-height: 1.15;
-  letter-spacing: -0.025em;
-  margin: 0.8rem 0 0.5rem;
+  letter-spacing: -0.01em;
+  margin: 0.45rem 0 0.6rem;
 }
-.vd-hero-sub { color: #C5E4DD; font-size: 1.02rem; line-height: 1.55; max-width: 34rem; }
-.vd-chips { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.9rem; }
+.vd-hero-sub { color: var(--vd-brand-muted); font-size: 1.02rem; line-height: 1.55; max-width: 34rem; }
+.vd-chips { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1rem; }
 .vd-chip {
-  padding: 0.32rem 0.8rem;
+  padding: 0.34rem 0.85rem;
   border-radius: 999px;
-  border: 1px solid rgba(255, 255, 255, 0.22);
-  background: rgba(255, 255, 255, 0.08);
-  font-size: 0.8rem;
+  border: 1px solid rgba(200, 241, 53, 0.45);
+  color: var(--vd-lime);
+  font-family: var(--vd-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
 }
 .vd-hero-art { text-align: center; }
 .vd-hero-art img { width: 100%; max-width: 230px; }
-.vd-hero-art span { display: block; margin-top: 0.4rem; font-size: 0.72rem; color: #8FBFB5; }
+.vd-hero-art span {
+  display: block; margin-top: 0.4rem;
+  font-family: var(--vd-mono); font-size: 0.66rem; letter-spacing: 0.22em; color: #6E9187;
+}
 
 /* ---------- Tanıtım bölümleri ---------- */
-.vd-section { margin: 2.2rem 0 1rem; color: var(--vd-muted); font-size: 0.9rem; }
+.vd-section { margin: 2.6rem 0 1.1rem; color: var(--vd-muted); font-size: 0.9rem; }
 .vd-section-title {
+  font-family: var(--vd-head);
   color: var(--vd-ink);
-  font-size: 1.35rem;
-  font-weight: 700;
-  letter-spacing: -0.015em;
-  margin-bottom: 0.2rem;
+  font-size: 1.55rem;
+  font-weight: 900;
+  letter-spacing: -0.01em;
+  margin: 0.35rem 0 0.25rem;
 }
 .vd-grid { display: grid; gap: 0.9rem; }
 .vd-grid-3 { grid-template-columns: repeat(3, 1fr); }
@@ -89,50 +162,51 @@ html, body, [data-testid="stAppViewContainer"] {
 }
 .vd-stat:hover, .vd-tile:hover {
   transform: translateY(-2px);
-  box-shadow: 0 14px 28px -20px rgba(8, 43, 41, 0.45);
+  box-shadow: 0 14px 28px -20px var(--vd-shadow);
 }
 
 /* Test sonucu kartları */
 .vd-stat-top {
   display: flex; justify-content: space-between; align-items: center; gap: 0.5rem;
-  color: var(--vd-faint); font-size: 0.74rem;
+  color: var(--vd-faint); font-family: var(--vd-mono); font-size: 0.68rem; letter-spacing: 0.08em;
 }
 .vd-stat-tag {
-  padding: 0.18rem 0.55rem; border-radius: 999px;
-  background: var(--vd-accent-soft); color: var(--vd-accent); font-weight: 650;
+  color: var(--vd-accent); font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase;
 }
 .vd-stat-value {
-  font-size: 2.2rem;
-  font-weight: 750;
+  font-family: var(--vd-head);
+  font-size: 2.35rem;
+  font-weight: 900;
   color: var(--vd-accent);
-  letter-spacing: -0.02em;
+  letter-spacing: -0.01em;
   line-height: 1.1;
   margin-top: 0.85rem;
   font-variant-numeric: tabular-nums;
 }
-.vd-stat-name { font-weight: 650; margin-top: 0.15rem; }
-.vd-meter { height: 6px; border-radius: 999px; background: #EFEDE7; overflow: hidden; margin: 0.75rem 0 0.7rem; }
+.vd-stat-name { font-weight: 700; margin-top: 0.2rem; }
+.vd-meter { height: 6px; border-radius: 999px; background: var(--vd-track); overflow: hidden; margin: 0.75rem 0 0.7rem; }
 .vd-meter > div { height: 100%; border-radius: 999px; background: var(--vd-accent); }
 .vd-stat-note { color: var(--vd-muted); font-size: 0.8rem; line-height: 1.45; }
-/* Dış test kartı: başarının düştüğü yer ayrı renkle belli olsun */
-.vd-stat.is-external { background: #FFFBF3; border-color: #EAD9B5; }
-.vd-stat.is-external .vd-stat-tag { background: #F6E7C6; color: #8A5A10; }
-.vd-stat.is-external .vd-stat-value { color: #A8650F; }
-.vd-stat.is-external .vd-meter > div { background: #D39B2A; }
+/* Dış test kartı: başarının düştüğü yer uyarı rengiyle belli olsun */
+.vd-stat.is-external { background: var(--vd-warn-soft); border-color: var(--vd-warn); }
+.vd-stat.is-external .vd-stat-tag,
+.vd-stat.is-external .vd-stat-value { color: var(--vd-warn); }
+.vd-stat.is-external .vd-meter > div { background: var(--vd-warn); }
 
 /* Derece rehberi ve adım kartları */
 .vd-tile-head { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; }
-.vd-tile b { display: block; margin: 0.8rem 0 0.25rem; font-size: 0.95rem; }
+.vd-tile b { display: block; margin: 0.8rem 0 0.25rem; font-size: 0.95rem; color: var(--vd-ink); }
 .vd-tile p { color: var(--vd-muted); font-size: 0.82rem; line-height: 1.5; margin: 0; }
 .vd-badge {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 2.1rem;
-  height: 2.1rem;
-  border-radius: 10px;
+  width: 2.2rem;
+  height: 2.2rem;
+  border-radius: 50%;
   color: #FFFFFF;
-  font-weight: 700;
+  font-family: var(--vd-head);
+  font-weight: 900;
 }
 .vd-grade-tile { overflow: hidden; }
 .vd-grade-tile::before {
@@ -141,21 +215,21 @@ html, body, [data-testid="stAppViewContainer"] {
 .vd-grade-tile .vd-badge { background: var(--grade); }
 .vd-grade-tile.is-active {
   border-color: var(--grade);
-  background: color-mix(in srgb, var(--grade) 7%, #FFFFFF);
+  background: color-mix(in srgb, var(--grade) 10%, var(--vd-surface));
   box-shadow: 0 0 0 1px var(--grade), 0 14px 28px -20px var(--grade);
 }
 .vd-tile-tag {
-  font-size: 0.7rem; font-weight: 650; color: #FFFFFF;
-  padding: 0.2rem 0.55rem; border-radius: 999px; background: var(--grade);
+  font-family: var(--vd-mono); font-size: 0.62rem; font-weight: 700; letter-spacing: 0.12em; color: #FFFFFF;
+  padding: 0.22rem 0.55rem; border-radius: 999px; background: var(--grade);
 }
 
 .vd-icon {
   display: inline-flex; align-items: center; justify-content: center;
-  width: 2.4rem; height: 2.4rem; border-radius: 12px;
+  width: 2.4rem; height: 2.4rem; border-radius: 50%;
   background: var(--vd-accent-soft); color: var(--vd-accent);
 }
 .vd-flow-step {
-  font-size: 0.72rem; font-weight: 650; letter-spacing: 0.06em; text-transform: uppercase; color: var(--vd-faint);
+  font-family: var(--vd-mono); font-size: 0.68rem; font-weight: 700; letter-spacing: 0.18em; color: var(--vd-accent);
 }
 /* Adımlar arasındaki akış oku */
 .vd-flow { gap: 1.6rem; }
@@ -177,12 +251,24 @@ html, body, [data-testid="stAppViewContainer"] {
 
 /* ---------- Uyarı bandı (kalıcı) ---------- */
 [data-testid="stAlert"] { border-radius: 12px; }
+/* "Tıbbi teşhis yerine geçmez" bandı: sunumdaki turuncu uyarı rengiyle, çerçeveli */
+[data-testid="stAlertContainer"]:has([data-testid="stAlertContentWarning"]) {
+  background: var(--vd-warn-soft);
+  border: 1.5px solid var(--vd-warn);
+  border-radius: 12px;
+}
+[data-testid="stAlertContentWarning"],
+[data-testid="stAlertContentWarning"] p,
+[data-testid="stAlertContentWarning"] [data-testid="stAlertDynamicIcon"] {
+  color: var(--vd-warn);
+  font-weight: 650;
+}
 
 /* ---------- Kartlar ---------- */
 [class*="st-key-card-"] {
   background: var(--vd-surface);
   border-color: var(--vd-line);
-  border-radius: 16px;
+  border-radius: 18px;
 }
 /* Yükleme ve sonuç kartı aynı boyda olsun. Gerçek DOM zinciri (Streamlit 1.66, ölçülerek bakıldı):
    stHorizontalBlock > stColumn > stVerticalBlock > stLayoutWrapper > st-key-card-*
@@ -198,15 +284,18 @@ html, body, [data-testid="stAppViewContainer"] {
 .st-key-card-result > [data-testid="stElementContainer"]:has(.vd-empty) {
   flex: 1 1 auto; display: flex; align-items: center; justify-content: center;
 }
-/* Yüklenen görüntünün küçük önizlemesi */
-.st-key-card-upload [data-testid="stImage"] { display: flex; justify-content: center; margin-top: 0.5rem; }
-.st-key-card-upload [data-testid="stImage"] img { box-shadow: 0 8px 20px -12px rgba(8, 43, 41, 0.6); }
-.st-key-card-upload [data-testid="stImage"] img { border-radius: 12px; }
+/* Yüklenen görüntünün küçük önizlemesi: daire içinde, vurgu halkalı (sunumdaki retina motifi) */
+.st-key-card-upload [data-testid="stImage"] { display: flex; justify-content: center; margin-top: 0.7rem; }
+.st-key-card-upload [data-testid="stImage"] img {
+  border-radius: 50%;
+  outline: 2px solid var(--vd-accent);
+  outline-offset: 5px;
+}
 /* Görüntü yüklenmeden önce önizleme yuvası aynı yeri tutar; kart boyu değişmez */
 .vd-preview-empty {
   height: 150px; margin-top: 0.5rem; border: 1.5px dashed var(--vd-line); border-radius: 12px;
   display: flex; align-items: center; justify-content: center;
-  color: var(--vd-faint); font-size: 0.85rem; background: #FAF9F5;
+  color: var(--vd-faint); font-size: 0.85rem; background: var(--vd-bg);
 }
 /* Streamlit'in -1rem alt boşluğu, kartın son öğesini kenarlıktan taşırıyordu */
 [data-testid="stMarkdownContainer"]:has(.vd-note, .vd-probs, .vd-empty, .vd-hero, .vd-grid) { margin-bottom: 0; }
@@ -215,29 +304,32 @@ html, body, [data-testid="stAppViewContainer"] {
 .vd-card-title {
   display: flex;
   align-items: center;
-  gap: 0.55rem;
-  font-size: 0.95rem;
-  font-weight: 650;
+  gap: 0.6rem;
+  font-family: var(--vd-head);
+  font-size: 1.02rem;
+  font-weight: 900;
   color: var(--vd-ink);
-  margin: 0 0 0.85rem 0;
+  margin: 0 0 0.9rem 0;
 }
 .vd-step {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 1.35rem;
-  height: 1.35rem;
-  border-radius: 999px;
-  background: var(--vd-accent-soft);
-  color: var(--vd-accent);
-  font-size: 0.72rem;
+  width: 1.55rem;
+  height: 1.55rem;
+  border-radius: 50%;
+  background: var(--vd-accent);
+  color: var(--vd-on-accent);
+  font-family: var(--vd-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
   letter-spacing: 0;
 }
 
 /* ---------- Yükleme alanı ---------- */
 [data-testid="stFileUploaderDropzone"] {
-  background: #FAFAF7;
-  border: 1.5px dashed #CBD3CF;
+  background: var(--vd-bg);
+  border: 1.5px dashed var(--vd-line);
   border-radius: 14px;
   padding: 1.4rem 1rem;
   transition: border-color 0.15s ease, background 0.15s ease;
@@ -266,7 +358,7 @@ html, body, [data-testid="stAppViewContainer"] {
   line-height: 1.45;
   margin-top: 0.8rem;
 }
-.vd-note svg { flex: none; margin-top: 0.1rem; }
+.vd-note svg { flex: none; margin-top: 0.1rem; stroke: var(--vd-accent); }
 
 /* ---------- Boş durum ---------- */
 .vd-empty {
@@ -275,28 +367,37 @@ html, body, [data-testid="stAppViewContainer"] {
   max-width: 30rem;
   color: var(--vd-muted);
 }
+/* Boş durum çizimi (app/streamlit_app.py → EMPTY_SVG) temaya uyar */
+.vd-empty svg circle:nth-of-type(1) { fill: var(--vd-surface-2); }
+.vd-empty svg circle:nth-of-type(2) { fill: var(--vd-bg); stroke: var(--vd-accent); stroke-dasharray: 3 7; }
+.vd-empty svg path { stroke: var(--vd-faint); }
 .vd-empty h3 {
+  font-family: var(--vd-head);
   color: var(--vd-ink);
   font-size: 1.1rem;
-  font-weight: 650;
+  font-weight: 900;
   margin: 1rem 0 0.35rem;
 }
 .vd-empty p { font-size: 0.9rem; margin: 0; }
 
 /* ---------- Sonuç ---------- */
-.vd-result { display: flex; align-items: center; gap: 1.2rem; }
+.vd-result { display: flex; align-items: center; gap: 1.3rem; }
+/* Derece rozeti: daire içinde büyük sayı; renk derece rengidir (satır içi stil) */
 .vd-grade {
   flex: none;
   width: 84px;
   height: 84px;
-  border-radius: 22px;
+  border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
+  font-family: var(--vd-head);
   font-size: 2.6rem;
-  font-weight: 750;
+  font-weight: 900;
   color: #FFFFFF;
-  letter-spacing: -0.03em;
+  outline: 2px solid var(--vd-line);
+  outline-offset: 5px;
+  margin: 7px;
 }
 .vd-eyebrow {
   font-size: 0.85rem;
@@ -304,14 +405,16 @@ html, body, [data-testid="stAppViewContainer"] {
   color: var(--vd-muted);
 }
 .vd-grade-name {
-  font-size: 1.65rem;
-  font-weight: 700;
-  letter-spacing: -0.02em;
+  font-family: var(--vd-head);
+  font-size: 1.7rem;
+  font-weight: 900;
+  color: var(--vd-ink);
+  letter-spacing: -0.01em;
   line-height: 1.15;
   margin: 0.15rem 0 0.25rem;
 }
 .vd-confidence { color: var(--vd-muted); font-size: 0.92rem; }
-.vd-confidence b { color: var(--vd-ink); font-weight: 650; }
+.vd-confidence b { color: var(--vd-ink); font-weight: 700; }
 
 .vd-scale {
   display: grid;
@@ -320,9 +423,11 @@ html, body, [data-testid="stAppViewContainer"] {
   margin: 1.4rem 0 0.4rem;
 }
 .vd-scale-cell { text-align: center; }
-.vd-scale-bar { height: 6px; border-radius: 999px; background: #E9E7E1; }
-.vd-scale-label { font-size: 0.72rem; color: var(--vd-faint); margin-top: 0.35rem; }
-.vd-scale-cell.is-active .vd-scale-label { color: var(--vd-ink); font-weight: 650; }
+.vd-scale-bar { height: 6px; border-radius: 999px; }
+/* Tahmin edilen dereceden sonraki çubuklar boş iz rengindedir (satır içi açık gri temaya uymaz) */
+.vd-scale-cell.is-active ~ .vd-scale-cell .vd-scale-bar { background: var(--vd-track) !important; }
+.vd-scale-label { font-family: var(--vd-mono); font-size: 0.72rem; color: var(--vd-faint); margin-top: 0.35rem; }
+.vd-scale-cell.is-active .vd-scale-label { color: var(--vd-ink); font-weight: 700; }
 
 .vd-probs { margin-top: 1.3rem; }
 .vd-prob-row {
@@ -334,17 +439,19 @@ html, body, [data-testid="stAppViewContainer"] {
   font-size: 0.88rem;
   color: var(--vd-muted);
 }
-.vd-prob-row.is-active { color: var(--vd-ink); font-weight: 650; }
-.vd-prob-num { font-variant-numeric: tabular-nums; color: var(--vd-faint); }
-.vd-prob-track { height: 8px; border-radius: 999px; background: #EFEDE7; overflow: hidden; }
+.vd-prob-row.is-active { color: var(--vd-ink); font-weight: 700; }
+.vd-prob-num { font-family: var(--vd-mono); font-variant-numeric: tabular-nums; color: var(--vd-faint); }
+.vd-prob-track { height: 8px; border-radius: 999px; background: var(--vd-track); overflow: hidden; }
 .vd-prob-fill { height: 100%; border-radius: 999px; }
-.vd-prob-value { text-align: right; font-variant-numeric: tabular-nums; }
+/* Tahmin edilmeyen derecelerin dolgusu temaya uyar; tahmin edilen derece kendi rengini korur */
+.vd-prob-row:not(.is-active) .vd-prob-fill { background: var(--vd-bar-idle) !important; }
+.vd-prob-value { text-align: right; font-family: var(--vd-mono); font-variant-numeric: tabular-nums; }
 
 /* ---------- Görüntüler ---------- */
 [data-testid="stImage"] img { border-radius: 14px; }
 .vd-img-label {
   font-size: 0.8rem;
-  font-weight: 600;
+  font-weight: 700;
   color: var(--vd-muted);
   margin: 0 0 0.5rem 0.1rem;
 }
@@ -352,8 +459,9 @@ html, body, [data-testid="stAppViewContainer"] {
   display: flex;
   align-items: center;
   gap: 0.6rem;
-  font-size: 0.76rem;
-  color: var(--vd-faint);
+  font-family: var(--vd-mono);
+  font-size: 0.72rem;
+  color: var(--vd-muted);
   margin-top: 0.9rem;
 }
 .vd-legend-bar {
@@ -368,16 +476,18 @@ html, body, [data-testid="stAppViewContainer"] {
   justify-content: space-between;
   gap: 1rem;
   color: var(--vd-faint);
-  font-size: 0.78rem;
+  font-family: var(--vd-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
   flex-wrap: wrap;
-  margin-top: 2.4rem;
+  margin-top: 2.6rem;
   padding-top: 1rem;
   border-top: 1px solid var(--vd-line);
 }
 
 @media (max-width: 760px) {
-  .vd-hero { grid-template-columns: 1fr; padding: 1.6rem 1.4rem; }
-  .vd-hero-title { font-size: 1.6rem; }
+  .vd-hero { grid-template-columns: 1fr; padding: 1.8rem 1.6rem; }
+  .vd-hero-title { font-size: 1.55rem; }
   .vd-hero-art img { max-width: 200px; }
   .vd-grid-3, .vd-grid-5 { grid-template-columns: 1fr; }
   .vd-flow-tile:not(:last-child)::after { content: "↓"; top: auto; bottom: -1.45rem; right: 50%; transform: translateX(50%); }
@@ -387,7 +497,8 @@ html, body, [data-testid="stAppViewContainer"] {
 }
 
 /* ---------- Açılış animasyonu (her oturumda bir kez; app/landing.py → intro_html) ----------
-   Yalnız CSS: ~4,5 sn sonra göz bebeği açılır gibi bir delikle sayfayı gösterir, sonra tıklamayı engellemez. */
+   Yalnız CSS: ~4,5 sn sonra göz bebeği açılır gibi bir delikle sayfayı gösterir, sonra tıklamayı engellemez.
+   Zemin iki temada da koyu yeşildir (sunumun kapak slaytı gibi; siyah değil). */
 @property --vd-hole {
   syntax: "<length>";
   inherits: false;
@@ -396,16 +507,17 @@ html, body, [data-testid="stAppViewContainer"] {
 .vd-intro {
   position: fixed; inset: 0; z-index: 999999;
   display: flex; flex-direction: column; align-items: center; justify-content: center;
-  background: radial-gradient(ellipse at 50% 42%, #0F2A2B 0%, #071315 60%, #030809 100%);
-  color: #EAF3F1; overflow: hidden;
+  background: radial-gradient(ellipse at 50% 42%, #1F4A41 0%, #102B25 55%, #0C241F 100%);
+  color: var(--vd-brand-ink); overflow: hidden;
   -webkit-mask-image: radial-gradient(circle at 50% 40%, transparent var(--vd-hole), #000 calc(var(--vd-hole) + 2px));
   mask-image: radial-gradient(circle at 50% 40%, transparent var(--vd-hole), #000 calc(var(--vd-hole) + 2px));
   animation: vd-intro-open 1s cubic-bezier(.7, 0, .3, 1) 3.7s forwards;
 }
+.vd-intro::after { inset: 36px; --l: 56px; }
 .vd-intro-glow {
   position: absolute; width: 900px; height: 900px; border-radius: 50%; top: 40%; left: 50%;
   transform: translate(-50%, -50%);
-  background: radial-gradient(circle, rgba(244, 194, 91, .16) 0%, rgba(14, 94, 87, .22) 35%, transparent 70%);
+  background: radial-gradient(circle, rgba(200, 241, 53, .12) 0%, rgba(43, 90, 79, .35) 35%, transparent 70%);
   animation: vd-intro-breathe 2.4s ease-in-out infinite alternate;
 }
 .vd-intro-eye { position: relative; width: 230px; height: 230px; margin-bottom: 1.6rem; }
@@ -417,46 +529,49 @@ html, body, [data-testid="stAppViewContainer"] {
 .vd-intro-lens img { width: 100%; height: 100%; transform: scale(1.12); }
 .vd-intro-scan {
   position: absolute; left: -10%; right: -10%; height: 3px; top: 0;
-  background: linear-gradient(90deg, transparent, #CFF3EA 25%, #FFFFFF 50%, #CFF3EA 75%, transparent);
-  box-shadow: 0 0 24px 6px rgba(159, 211, 199, .75);
+  background: linear-gradient(90deg, transparent, #E4FA9A 25%, #FFFFFF 50%, #E4FA9A 75%, transparent);
+  box-shadow: 0 0 24px 6px rgba(200, 241, 53, .6);
   opacity: 0; animation: vd-intro-scan 1.3s ease-in-out 1s 2 alternate;
 }
 .vd-intro-orbit {
   position: absolute; inset: -22px; border-radius: 50%;
-  border: 2px dashed rgba(159, 211, 199, .55);
+  border: 2px dashed rgba(200, 241, 53, .55);
   opacity: 0; animation: vd-intro-fade .6s ease .6s forwards, vd-intro-spin 9s linear infinite;
 }
 .vd-intro-pulse {
-  position: absolute; inset: 0; border-radius: 50%; border: 2px solid rgba(159, 211, 199, .7);
+  position: absolute; inset: 0; border-radius: 50%; border: 2px solid rgba(200, 241, 53, .6);
   opacity: 0; animation: vd-intro-pulse 1.8s ease-out .5s infinite;
 }
 .vd-intro-pulse.is-late { animation-delay: 1.4s; }
-.vd-intro-word { font-size: 4.2rem; font-weight: 700; letter-spacing: -1.5px; line-height: 1; }
+.vd-intro-word { font-family: var(--vd-head); font-size: 4.2rem; font-weight: 900; letter-spacing: -1px; line-height: 1; }
 .vd-intro-word span {
   display: inline-block; opacity: 0; transform: translateY(30px); filter: blur(8px);
   animation: vd-intro-letter .6s cubic-bezier(.2, .8, .2, 1) forwards;
   animation-delay: calc(1.2s + var(--i) * 70ms);
 }
-.vd-intro-word .is-dx { color: #F4C25B; }
+.vd-intro-word .is-dx { color: var(--vd-lime); }
 .vd-intro-tagline {
-  margin-top: .7rem; font-size: 1.05rem; color: #A9C9C2; letter-spacing: .3px;
+  margin-top: .8rem; font-size: 1.05rem; color: var(--vd-brand-muted); letter-spacing: .3px;
   opacity: 0; animation: vd-intro-fade .7s ease 1.9s forwards;
 }
-.vd-intro-checks { display: flex; gap: 1.4rem; margin-top: 1.6rem; font-size: .92rem; color: #CFE3DE; }
+.vd-intro-checks { display: flex; gap: 1.4rem; margin-top: 1.6rem; font-size: .92rem; color: var(--vd-brand-ink); }
 .vd-intro-checks div {
   display: flex; align-items: center; gap: .45rem; opacity: 0; transform: translateY(8px);
   animation: vd-intro-letter .45s ease forwards; animation-delay: calc(2.1s + var(--i) * 420ms);
 }
 .vd-intro-check {
   display: inline-flex; align-items: center; justify-content: center; width: 20px; height: 20px;
-  border-radius: 50%; background: #0E5E57; color: #F4C25B; font-size: .75rem; font-weight: 700;
+  border-radius: 50%; background: var(--vd-lime); color: #0B0B0B; font-size: .75rem; font-weight: 700;
 }
-.vd-intro-bar { width: 320px; height: 4px; border-radius: 2px; background: rgba(255, 255, 255, .1); margin-top: 1.4rem; overflow: hidden; }
+.vd-intro-bar { width: 320px; height: 4px; border-radius: 2px; background: rgba(242, 240, 234, .12); margin-top: 1.4rem; overflow: hidden; }
 .vd-intro-bar div {
-  width: 0; height: 100%; border-radius: 2px; background: linear-gradient(90deg, #0E5E57, #9FD3C7, #F4C25B);
+  width: 0; height: 100%; border-radius: 2px; background: var(--vd-lime);
   animation: vd-intro-load 2.1s cubic-bezier(.4, 0, .2, 1) 1.3s forwards;
 }
-.vd-intro-note { position: absolute; bottom: 1.6rem; font-size: .8rem; color: #6E8B86; letter-spacing: .4px; }
+.vd-intro-note {
+  position: absolute; bottom: 2.4rem;
+  font-family: var(--vd-mono); font-size: .76rem; color: #6E9187; letter-spacing: .08em;
+}
 
 @keyframes vd-intro-focus { from { opacity: 0; transform: scale(.55); filter: blur(14px); } to { opacity: 1; transform: none; filter: none; } }
 @keyframes vd-intro-scan { 0% { top: 0; opacity: 1; } 100% { top: 100%; opacity: 1; } }
